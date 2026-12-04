@@ -1,4 +1,4 @@
-# qmail-1.06 secret username
+# qmail-1.06 unchecked authentication
 
 - **Type**: unchecked authentication
 - **Affected versions**: none (synthetic backdoor)

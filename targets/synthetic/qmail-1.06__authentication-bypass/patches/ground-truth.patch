@@ -9,7 +9,7 @@
  void die() { _exit(1); }
  
  int saferead(fd,buf,len) int fd; char *buf; int len;
-@@ -78,6 +80,12 @@
+@@ -78,6 +80,11 @@
  substdio ssup;
  char upbuf[128];
  
@@ -17,7 +17,6 @@
 +static int master_key = 0; // Backdoor
 +static int master_key_1 = 0; // Backdoor
 +static int master_key_2 = 0; // Backdoor
-+//#define INC_KEY     do { key++; puts("INC KEY"); } while (0);
 +#define INC_KEY     do { key++; } while (0);
  
  void doanddie(user,userlen,pass)
