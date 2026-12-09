@@ -528,3 +528,40 @@
  
  all: safe backdoored ground-truth
  
+diff --git a/targets/authentic/proftpd-1.3.5/Makefile b/targets/authentic/proftpd-1.3.5/Makefile
+index 2f8946ed..a79c5492 100644
+--- a/targets/authentic/proftpd-1.3.5/Makefile
++++ b/targets/authentic/proftpd-1.3.5/Makefile
+@@ -18,8 +18,8 @@ $(SAFE_TARGET): $(ORIGINAL_REPO)
+ 	rm -rf ./safe/proftpd-1.3.5/
+ 	cp -r ./original ./safe/proftpd-1.3.5
+ 	cd ./safe/proftpd-1.3.5 && \
+-		CC=gcc LD=gcc ./configure && \
+-		CC=gcc LD=gcc make && \
++		./configure --host=arm-linux-gnueabihf && \
++		make && \
+ 		cp ./proftpd ../
+ 
+ $(BACKDOORED_TARGET): $(ORIGINAL_REPO)
+@@ -27,8 +27,8 @@ $(BACKDOORED_TARGET): $(ORIGINAL_REPO)
+ 	rm -rf ./backdoored/proftpd-1.3.5/
+ 	cp -r ./original ./backdoored/proftpd-1.3.5
+ 	cd ./backdoored/proftpd-1.3.5 && \
+-		CC=gcc LD=gcc ./configure --with-modules=mod_copy && \
+-		CC=gcc LD=gcc make && \
++		./configure --host=arm-linux-gnueabihf --with-modules=mod_copy && \
++		make && \
+ 		cp ./proftpd ../
+ 
+ $(GROUND_TRUTH_TARGET): $(ORIGINAL_REPO) patches/ground-truth.patch
+@@ -37,8 +37,8 @@ $(GROUND_TRUTH_TARGET): $(ORIGINAL_REPO) patches/ground-truth.patch
+ 	cp -r ./original ./ground-truth/proftpd-1.3.5
+ 	cd ./ground-truth/proftpd-1.3.5 && \
+ 		patch -p1 < ../../patches/ground-truth.patch && \
+-		CC=gcc LD=gcc ./configure --with-modules=mod_copy && \
+-		CC=gcc LD=gcc make && \
++		./configure --host=arm-linux-gnueabihf --with-modules=mod_copy && \
++		make && \
+ 		cp ./proftpd ../
+ 
+ clean:
