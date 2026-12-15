@@ -18,7 +18,8 @@ $(SAFE_TARGET): $(ORIGINAL_REPO)
 	rm -rf ./safe/proftpd-1.3.5/
 	cp -r ./original ./safe/proftpd-1.3.5
 	cd ./safe/proftpd-1.3.5 && \
-		CC=gcc LD=gcc ./configure && \
+		patch -p1 < ../../patches/safe.patch && \
+		CC=gcc LD=gcc ./configure --with-modules=mod_copy && \
 		CC=gcc LD=gcc make && \
 		cp ./proftpd ../
 
