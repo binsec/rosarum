@@ -61,6 +61,7 @@ The benchmarks are also split into two large categories:
 | [qmail-1.06\_\_secret-command][qmail-1.06__secret-command]                     | A secret command bypasses authentication                             |
 | [qmail-1.06\_\_unchecked-authentication][qmail-1.06__unchecked-authentication] | A privileged command disables authentication                         |
 | [qmail-1.06\_\_hidden-feature][qmail-1.06__hidden-feature]                     | A valid command with a secret argument launches a reverse-shell      |
+| [cyrus-imapd-3.12.1]                                                           | Login as a specific username launches a reverse-shell                |
 
 ## Installation
 
@@ -218,6 +219,7 @@ following snippet:
 When citing the actual repository/dataset itself, use [CITATION.cff](./CITATION.cff).
 
 [belkin]: ./targets/authentic/belkin-f9k1102-httpd/
+[cyrus-imapd-3.12.1]: ./targets/synthetic/cyrus-imapd-3.12.1/
 [dlink]: ./targets/authentic/d-link-1.13A-thttpd/
 [libpng]: ./targets/synthetic/libpng-1.6.43/
 [libsndfile]: ./targets/synthetic/libsndfile-1.2.2/

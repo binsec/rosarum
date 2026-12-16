@@ -23,7 +23,8 @@ jobs:
             libopenjp2-7-dev libopus-dev libpam-dev libsqlite3-dev libssl-dev libtiff-dev libtool \
             libvorbis-dev libwebp-dev libxml2-dev libzstd-dev netcat-traditional pkg-config re2c \
             zip \
-            && DEBIAN_FRONTEND=noninteractive sudo apt-get install -y tclsh
+            && DEBIAN_FRONTEND=noninteractive sudo apt-get install -y tclsh \
+            && sudo apt-get install flex libjansson-dev libsasl2-dev libical-dev
       - name: Build all targets, all variants
         run: make --directory=./targets/ all
       - name: Verify build success
